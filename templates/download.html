@@ -27,22 +27,26 @@
       <form method="POST" action="/f/{{ file.id }}/download">
         <div class="form-group" style="text-align: center;">
           <label for="pin">此文件受密码保护，请输入 6 位下载密码：</label>
-          <input type="password" id="pin" name="pin" class="pin-input" maxlength="6" pattern="\d{6}" placeholder="******" autofocus required style="margin: 0.75rem auto 1.25rem auto; display: block;">
+          <input type="password" id="pin" name="pin" class="pin-input" maxlength="6" pattern="\d{6}" inputmode="numeric" placeholder="******" autofocus required style="margin: 0.75rem auto 1.25rem auto; display: block;">
         </div>
-        <button type="submit" class="btn btn-accent">验证并下载</button>
-      </form>
-    {% else %}
-      <form method="POST" action="/f/{{ file.id }}/download">
-        <button type="submit" class="btn btn-primary" style="font-size: 1rem; padding: 0.85rem;">
+        <button type="submit" class="btn btn-accent" style="width: 100%; font-size: 1rem; padding: 0.85rem;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          立即下载文件
+          验证并下载文件
         </button>
       </form>
+    {% else %}
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <a href="/f/{{ file.id }}/download" class="btn btn-primary" download="{{ file.filename }}" style="font-size: 1rem; padding: 0.85rem; width: 100%; text-decoration: none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          立即下载文件
+        </a>
+      </div>
     {% endif %}
   </div>
 
-  <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); text-align: center;">
-    <a href="/f/{{ file.id }}/manage" style="font-size: 0.85rem; color: var(--muted); text-decoration: none;">管理此文件 &rarr;</a>
+  <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;">
+    <a href="/" style="color: var(--muted); text-decoration: none;">&larr; 返回文件列表</a>
+    <a href="/f/{{ file.id }}/manage" style="color: var(--muted); text-decoration: none;">管理此文件 &rarr;</a>
   </div>
 </div>
 {% endblock %}

@@ -161,7 +161,7 @@ def file_page(file_id):
         title=f"下载: {row['filename']}"
     )
 
-@app.route('/f/<file_id>/download', methods=['POST'])
+@app.route('/f/<file_id>/download', methods=['GET', 'POST'])
 def handle_download(file_id):
     with sqlite3.connect(DB_PATH) as conn:
         conn.row_factory = sqlite3.Row
@@ -169,22 +169,27 @@ def handle_download(file_id):
         cur.execute("SELECT * FROM files WHERE id = ?", (file_id,))
         row = cur.fetchone()
     if not row:
-        abort(404)
+        abort(404, description="文件未找到或已被删除")
 
     if row['has_download_pin']:
-        pin = request.form.get('pin', '').strip()
-        if not verify_pin(pin, row['download_pin_hash'], row['download_salt']):
+        pin = (request.form.get('pin') or request.args.get('pin') or '').strip()
+        if not pin or not verify_pin(pin, row['download_pin_hash'], row['download_salt']):
             return redirect(url_for('file_page', file_id=file_id, error="下载密码错误，请重新输入"))
 
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute("UPDATE files SET download_count = download_count + 1 WHERE id = ?", (file_id,))
         conn.commit()
 
-    return send_file(
+    response = send_file(
         row['file_path'],
         as_attachment=True,
-        download_name=row['filename']
+        download_name=row['filename'],
+        mimetype='application/octet-stream'
     )
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 @app.route('/f/<file_id>/manage', methods=['GET', 'POST'])
 def manage_page(file_id):
