@@ -2,6 +2,12 @@
 
 极简、安全、自托管的文件密码分享与托管服务。
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-fl.yoolom.top-blue?style=for-the-badge&logo=caddy&logoColor=white)](https://fl.yoolom.top)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+
+> 🌐 **在线演示体验 (Live Demo)**：**[https://fl.yoolom.top](https://fl.yoolom.top)**  
+> 测试管理员密码：`123456`
+
 前端采用现代极简卡片式响应式设计，后端基于 Python Flask + SQLite，配合 Caddy 实现自动化 HTTPS (443) 反向代理与证书管理。
 
 ---
